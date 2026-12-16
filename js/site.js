@@ -25,8 +25,20 @@
   // Film theater: custom play, native controls once playing
   document.querySelectorAll('[data-theater]').forEach(t=>{
     const v=t.querySelector('video'),b=t.querySelector('.theater-play');
-    b.addEventListener('click',()=>{v.controls=true;t.classList.add('playing');const p=v.play();if(p)p.catch(()=>{});});
+    const start=()=>{v.controls=true;t.classList.add('playing');const p=v.play();if(p)p.catch(()=>{});};
+    b.addEventListener('click',start);
     v.addEventListener('ended',()=>{t.classList.remove('playing');v.controls=false;v.load();});
+    t.playFrom=s=>{if(v.readyState>0)v.currentTime=s;else v.addEventListener('loadedmetadata',()=>{v.currentTime=s;},{once:true});start();};
+  });
+
+  // Film chapters: each one starts the film at its moment and brings the film into view; the one playing is marked
+  document.querySelectorAll('[data-chapters]').forEach(list=>{
+    const t=document.querySelector(list.dataset.chapters);if(!t||!t.playFrom)return;
+    const v=t.querySelector('video'),cs=[...list.querySelectorAll('[data-seek]')];
+    cs.forEach(c=>c.addEventListener('click',()=>{t.playFrom(+c.dataset.seek);t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});}));
+    const mark=()=>{let cur=null;if(t.classList.contains('playing'))cs.forEach(c=>{if(v.currentTime>=c.dataset.seek-.05)cur=c;});
+      cs.forEach(c=>{c.classList.toggle('is-current',c===cur);if(c===cur)c.setAttribute('aria-current','true');else c.removeAttribute('aria-current');});};
+    ['play','timeupdate','seeked','ended'].forEach(e=>v.addEventListener(e,mark));
   });
 
   // No widows: keep the last two words of headings and paragraphs together
@@ -35,7 +47,7 @@
       if(m){ns[i].nodeValue=m[1]+'\u00a0'+m[2];return;}
       for(let j=i-1;j>=0;j--){if(/\s$/.test(ns[j].nodeValue)){ns[j].nodeValue=ns[j].nodeValue.replace(/\s+$/,'\u00a0');return;}if(/\S/.test(ns[j].nodeValue))return;}
       return;}};
-  document.querySelectorAll('h1,h2,h3,p,.faq .a,.person figcaption span').forEach(glue);
+  document.querySelectorAll('h1,h2,h3,p,.faq .a,.person figcaption span,.chapter .line').forEach(glue);
 
   // Reveal on scroll
   const els=document.querySelectorAll('.reveal');
