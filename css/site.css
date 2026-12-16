@@ -369,6 +369,12 @@ p,.lede,.faq .a,figcaption,li{text-wrap:pretty}
 .chapter:hover::before,.chapter:focus-visible::before,.chapter.is-current::before{background:var(--sky-deep);box-shadow:0 0 0 6px rgba(56,189,248,.22)}
 .chapter:hover .t,.chapter.is-current .t{color:var(--ink)}
 .chapter:focus-visible{outline:2px solid var(--sky-deep);outline-offset:8px}
+/* A chapter waiting for the film to load: its dot breathes until the film starts at that moment */
+.chapter.is-pending::before{animation:chapter-wait 1s ease-in-out infinite}
+@keyframes chapter-wait{50%{box-shadow:0 0 0 10px rgba(56,189,248,.12)}}
+.theater.is-loading .tp-icon{animation:film-wait 1s ease-in-out infinite}
+@keyframes film-wait{50%{box-shadow:0 0 0 12px rgba(110,214,255,.12)}}
+@media (prefers-reduced-motion:reduce){.chapter.is-pending::before,.theater.is-loading .tp-icon{animation:none}}
 
 /* Team */
 .team{display:grid;grid-template-columns:repeat(6,1fr);gap:32px 20px}
