@@ -347,6 +347,36 @@ p,.lede,.faq .a,figcaption,li{text-wrap:pretty}
 .tp-label i{font-style:normal;color:rgba(255,255,255,.65);margin-left:8px;font-variant-numeric:tabular-nums}
 .theater.playing::after,.theater.playing .theater-play{opacity:0;pointer-events:none}
 
+/* Film page (/watch): one headline, a size down from the other pages so the whole film stays in the first screen */
+.film-stage{padding:clamp(36px,4vw,56px) 0 clamp(72px,9vw,128px)}
+.film-stage h1{font-size:clamp(36px,4.6vw,64px);line-height:.98;margin-bottom:clamp(24px,2.6vw,36px)}
+/* Theater over a paper poster: no dark wash, a navy play pill set below the logo */
+.theater.light{background:#eef0f3;box-shadow:0 0 0 1px rgba(11,27,51,.06),0 40px 80px -44px rgba(11,27,51,.45)}
+.theater.light .film{background:#eef0f3}
+.theater.light::after{display:none}
+.theater.light .theater-play{top:76%;border-color:transparent;background:var(--navy);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 18px 36px -18px rgba(11,27,51,.55)}
+.theater.light .theater-play:hover,.theater.light .theater-play:focus-visible{background:var(--navy-2)}
+.theater.light .theater-play:focus-visible{outline:2px solid var(--sky-deep);outline-offset:3px}
+@media (max-width:640px){.theater.light .theater-play{top:80%;gap:9px;padding:5px 15px 5px 5px}.theater.light .tp-icon{width:34px;height:34px;box-shadow:none}.theater.light .tp-icon svg{width:14px;height:14px}.theater.light .tp-label{font-size:13px}}
+/* Film chapters: the film's own lines in the day-timeline style; each one starts the film at its moment */
+.chapters{list-style:none;margin:clamp(40px,5vw,64px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(32px,4vw,48px) 24px}
+@media (max-width:960px){.chapters{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.chapters{grid-template-columns:1fr}}
+.chapter{position:relative;display:block;width:100%;padding:28px 0 0;border:0;border-top:1px solid var(--line);border-radius:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;-webkit-appearance:none;appearance:none}
+.chapter::before{content:"";position:absolute;top:-5px;left:0;width:9px;height:9px;border-radius:50%;background:var(--sky);box-shadow:0 0 0 6px rgba(110,214,255,.14);transition:background .3s ease,box-shadow .3s ease}
+.chapter .t{display:block;font-variant-numeric:tabular-nums;font-size:13px;font-weight:600;letter-spacing:.12em;color:var(--text-2);margin-bottom:12px;transition:color .3s ease}
+.chapter .line{display:block;font-size:clamp(22px,2.2vw,28px);line-height:1.15;letter-spacing:-.02em;color:var(--ink);text-wrap:balance}
+.chapter .line em{font-style:italic;font-weight:700}
+.chapter:hover::before,.chapter:focus-visible::before,.chapter.is-current::before{background:var(--sky-deep);box-shadow:0 0 0 6px rgba(56,189,248,.22)}
+.chapter:hover .t,.chapter.is-current .t{color:var(--ink)}
+.chapter:focus-visible{outline:2px solid var(--sky-deep);outline-offset:8px}
+/* A chapter waiting for the film to load: its dot breathes until the film starts at that moment */
+.chapter.is-pending::before{animation:chapter-wait 1s ease-in-out infinite}
+@keyframes chapter-wait{50%{box-shadow:0 0 0 10px rgba(56,189,248,.12)}}
+.theater.is-loading .tp-icon{animation:film-wait 1s ease-in-out infinite}
+@keyframes film-wait{50%{box-shadow:0 0 0 12px rgba(110,214,255,.12)}}
+@media (prefers-reduced-motion:reduce){.chapter.is-pending::before,.theater.is-loading .tp-icon{animation:none}}
+
 /* Team */
 .team{display:grid;grid-template-columns:repeat(6,1fr);gap:32px 20px}
 @media (max-width:1100px){.team{grid-template-columns:repeat(4,1fr)}}

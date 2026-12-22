@@ -25,8 +25,37 @@
   // Film theater: custom play, native controls once playing
   document.querySelectorAll('[data-theater]').forEach(t=>{
     const v=t.querySelector('video'),b=t.querySelector('.theater-play');
-    b.addEventListener('click',()=>{v.controls=true;t.classList.add('playing');const p=v.play();if(p)p.catch(()=>{});});
+    const start=()=>{v.controls=true;t.classList.add('playing');const p=v.play();if(p)p.catch(()=>{});};
+    b.addEventListener('click',start);
     v.addEventListener('ended',()=>{t.classList.remove('playing');v.controls=false;v.load();});
+    // Jumping to a moment needs a host that answers byte ranges. Production does; some preview hosts send the whole
+    // file instead, and then the browser can't seek. A theater marked data-seekable asks the host first; where it
+    // can't seek, the film is taken into memory once, in the background, keeping its place if it is already playing.
+    let film=Promise.resolve();
+    const src=v.querySelector('source');
+    if('seekable' in t.dataset&&src&&window.fetch&&window.URL){
+      const metadata=()=>{if(v.paused&&v.readyState===0){v.preload='metadata';v.load();}};
+      film=fetch(src.src,{headers:{Range:'bytes=0-1'},cache:'no-store'}).then(r=>{
+        if(r.status===206){if(r.body)r.body.cancel();metadata();return;}
+        if(!r.ok)throw new Error(r.status);
+        return r.blob().then(bl=>new Promise(done=>{
+          const at=v.currentTime,was=!v.paused;
+          v.addEventListener('loadedmetadata',()=>{if(at)v.currentTime=at;if(was){const p=v.play();if(p)p.catch(()=>{});}done();},{once:true});
+          v.preload='auto';v.src=URL.createObjectURL(bl);}));
+      }).catch(metadata);
+    }
+    t.playFrom=s=>{t.classList.add('is-loading');return film.then(()=>{t.classList.remove('is-loading');
+      if(v.readyState>0)v.currentTime=s;else v.addEventListener('loadedmetadata',()=>{v.currentTime=s;},{once:true});start();});};
+  });
+
+  // Film chapters: each one starts the film at its moment and brings the film into view; the one playing is marked
+  document.querySelectorAll('[data-chapters]').forEach(list=>{
+    const t=document.querySelector(list.dataset.chapters);if(!t||!t.playFrom)return;
+    const v=t.querySelector('video'),cs=[...list.querySelectorAll('[data-seek]')];
+    cs.forEach(c=>c.addEventListener('click',()=>{c.classList.add('is-pending');t.playFrom(+c.dataset.seek).then(()=>c.classList.remove('is-pending'));t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});}));
+    const mark=()=>{let cur=null;if(t.classList.contains('playing'))cs.forEach(c=>{if(v.currentTime>=c.dataset.seek-.05)cur=c;});
+      cs.forEach(c=>{c.classList.toggle('is-current',c===cur);if(c===cur)c.setAttribute('aria-current','true');else c.removeAttribute('aria-current');});};
+    ['play','timeupdate','seeked','ended'].forEach(e=>v.addEventListener(e,mark));
   });
 
   // No widows: keep the last two words of headings and paragraphs together
@@ -35,7 +64,7 @@
       if(m){ns[i].nodeValue=m[1]+'\u00a0'+m[2];return;}
       for(let j=i-1;j>=0;j--){if(/\s$/.test(ns[j].nodeValue)){ns[j].nodeValue=ns[j].nodeValue.replace(/\s+$/,'\u00a0');return;}if(/\S/.test(ns[j].nodeValue))return;}
       return;}};
-  document.querySelectorAll('h1,h2,h3,p,.faq .a,.person figcaption span').forEach(glue);
+  document.querySelectorAll('h1,h2,h3,p,.faq .a,.person figcaption span,.chapter .line').forEach(glue);
 
   // Reveal on scroll
   const els=document.querySelectorAll('.reveal');
