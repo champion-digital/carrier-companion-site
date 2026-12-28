@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><title>Watch Carrier Companion | A TMS for fleets</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;1,700&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;font:17px/1.48 Archivo,Arial,sans-serif;color:#0a1a2f;background:#f6f8fa}header,section,footer{width:min(89%,1280px);margin:auto}header,footer,.end,.index{display:flex;align-items:center;justify-content:space-between;gap:20px}header{padding:25px 0;border-bottom:1px solid #ced9e2}img{width:186px;display:block}a{color:inherit}.btn{display:inline-flex;align-items:center;justify-content:center;gap:19px;text-decoration:none;padding:13px 22px;background:#0a1a2f;color:white;border-radius:40px;font-size:15px;white-space:nowrap}.btn:hover,.end .btn{color:#0a1a2f;background:#6ed6ff}.end .btn:hover{background:white}.btn span{font-size:21px;line-height:1}.hero{display:grid;grid-template-columns:36% 60%;justify-content:space-between;align-items:center;padding:clamp(50px,6vw,95px) 0}h1,h2,p{margin:0;font-weight:400}h1{font-size:clamp(51px,5.45vw,81px);letter-spacing:-.063em;line-height:.99;margin:23px 0}em{font-weight:700;letter-spacing:-.055em}.note{display:flex;align-items:center;gap:12px;font-size:16px;color:#0e658d;overflow-wrap:anywhere}.note:before{content:'';width:19px;height:17px;flex:none;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);background:#6ed6ff}.copy{max-width:37ch;color:#435267;font-size:clamp(17px,1.37vw,20px)}figure{margin:0;position:relative;border-radius:18px;overflow:hidden;background:#0a1a2f;box-shadow:0 14px 32px #0a1a2f17}video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain}button{cursor:pointer;border:none;font:inherit;color:inherit;background:none;text-align:left;padding:0}#play{position:absolute;inset:0;display:flex;align-items:end;padding:5%;background:linear-gradient(transparent 50%,#041224bb);color:white;gap:14px}#play[hidden]{display:none}#play b{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:#6ed6ff;color:#0a1a2f}#play:hover b{background:white}#play span{align-self:flex-end;line-height:1.25;margin-bottom:3px;font-size:19px}small{display:block;font-size:14px}button:focus-visible,a:focus-visible{outline:3px solid #0e79b2;outline-offset:3px}#play:focus-visible{outline-offset:-6px;outline-color:white}.white{background:white}.index{align-items:start;padding:56px 0 70px}h2{font-size:clamp(31px,3.3vw,49px);line-height:1.03;letter-spacing:-.05em}.index p{font-size:15px;color:#526478;margin-top:10px}.list{width:60%;display:grid;grid-template-columns:1fr 1fr;column-gap:5%}.list button{border-bottom:1px solid #d6dfe8;display:flex;align-items:center;gap:14px;min-height:61px;line-height:1.2}.list button:before{content:attr(data-time);font-size:14px;color:#0e658d;font-variant-numeric:tabular-nums}.list button:after{content:'↗';margin-left:auto;color:#526478}.list button:hover,.list button[aria-current]{color:#0e79b2;border-color:#0e79b2}.list button[aria-current]:after{content:'▶'}.night{background:#0a1a2f;color:white}.end{padding:74px 0}.end em{color:#6ed6ff}.end p{margin-top:17px;color:#dee7ef}footer{font-size:14px;border-top:1px solid #425164;padding:25px 0;color:#d2dce6}footer img{width:149px}#error{position:absolute;inset:0;background:#0a1a2f;color:white;padding:12%}
+@media(max-width:950px){.hero,.index{display:block}.hero{padding:40px 0}.copy{max-width:52ch}figure{margin-top:26px}.list{width:100%;margin-top:16px}.index{padding:36px 0}.end{align-items:start;flex-direction:column;padding:45px 0}h1{font-size:clamp(47px,10vw,73px);margin:16px 0}header img{width:clamp(119px,36vw,170px)}header{padding:17px 0;gap:8px}.btn{padding:12px 15px;gap:8px;font-size:14px;min-height:44px}footer{align-items:start;flex-direction:column;gap:11px}}
+@media(max-width:620px){.list{display:block}.list button{width:100%;min-height:51px}.hero{padding:32px 0}.note{font-size:15px}#play b{width:44px;height:44px}#play span{font-size:16px}#play small{font-size:13px}figure{border-radius:12px}.index{padding:30px 0 40px}}
+figure:has(#play:not([hidden])) video{object-fit:cover;object-position:50% 27%}.end h2{text-wrap:balance}
+.wordmark{display:block;width:206px;height:auto;flex:none;aspect-ratio:1656/353}
+@media(max-width:680px){.wordmark{width:min(41vw,174px)}}
+@media(max-width:365px){header .btn span{display:none}.wordmark{width:42vw}}
+#jump{display:inline-flex;align-items:center;color:#095e87;font-size:16px;min-height:44px;margin-top:12px;gap:9px}#jump:hover{text-decoration:underline}#jump[hidden]{display:none}#jump:before{content:'▶';font-size:12px}h1{text-wrap:balance}
+
+.intro{margin-top:16px;color:#435267;font-size:16px;max-width:42ch}.hero{padding-block:clamp(36px,4.4vw,72px)}.index{padding-block:42px 52px}
+.split{display:grid;grid-template-columns:54% 39%;justify-content:space-between;align-items:center;padding-block:clamp(56px,6.4vw,102px)}.split img{width:100%;border-radius:16px}.split p,.faq p{color:#40546a;margin-top:18px;max-width:53ch;line-height:1.55}.split h2,.faq h2{text-wrap:balance}.split h2 em{display:block}.link{color:#0b658c;text-decoration:none;display:inline-flex;gap:12px;align-items:center;min-height:46px;margin-top:13px;font-weight:600}.link:hover{text-decoration:underline}.link:after{content:'→';font-size:22px}.story{background:#eaf3f9}.story img{box-shadow:0 12px 32px #0a1a2f12}.move{grid-template-columns:40% 53%}.move img{aspect-ratio:1.85;object-fit:cover}.proof{padding:48px 0;border-top:1px solid #ccd9e2;grid-template-columns:40% 53%}.proof p{margin:0}.proof h2{font-size:clamp(29px,2.65vw,42px)}.proof h2 em{color:#0b658c}.faq{display:grid;grid-template-columns:35% 60%;justify-content:space-between;padding-block:clamp(45px,6vw,90px)}details{border-bottom:1px solid #ccd9e2}summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:15px;font-size:clamp(18px,1.55vw,23px);letter-spacing:-.025em;line-height:1.25;min-height:66px;padding-block:15px}summary::-webkit-details-marker{display:none}summary:after{content:'+';color:#0b658c;font-size:25px}details[open] summary:after{content:'−'}.faq p{margin:0 0 24px}summary:focus-visible{outline:2px solid #0e79b2}.dock{display:none}
+@media(max-width:800px){.split,.faq{display:flex;align-items:stretch;flex-direction:column;gap:20px;padding-block:42px}.story .split img{order:2}.split h2,.faq h2{text-wrap:pretty}.split p{margin-top:13px}.proof p{margin:0}.proof{gap:12px}.hero{padding-block:29px}.intro{margin-top:11px;font-size:15px}.index{padding-block:30px}.dock:not([hidden]){display:flex;position:fixed;bottom:0;left:0;right:0;z-index:3;padding:10px 5.5% calc(10px + env(safe-area-inset-bottom));background:white;border-top:1px solid #ccd9e2}.dock a{width:100%}html{scroll-padding-bottom:88px}.end{padding-bottom:58px}}
+</style></head><body>
+<header><svg class="wordmark" shape-rendering="geometricPrecision" viewBox="0 0 1656 353" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Carrier Companion">
+<path d="M445.302 94.9059C445.302 47.9475 480.839 15.0156 532.178 15.0156C551.97 15.0156 567.327 20.0053 580.688 29.3748L568.325 53.7133C556.128 45.7299 544.984 42.5143 532.178 42.5143C499.412 42.5143 477.291 63.6927 477.291 92.023C477.291 115.807 492.648 127.949 518.816 127.949C533.785 127.949 547.368 123.957 561.561 115.973L568.547 141.92C553.744 151.289 534.617 155.503 514.825 155.503C470.694 155.503 445.357 134.324 445.357 94.795L445.302 94.9059Z" fill="#0A1A2F"/>
+<path d="M674.552 124.446H613.068L596.269 153.22H562.506L644.004 17.4453H675.938L714.691 153.22H681.925L674.552 124.446ZM628.203 98.4998H667.733L655.757 49.1575L628.203 98.4998Z" fill="#0A1A2F"/>
+<path d="M824.729 101.494L853.059 153.22H818.52L791.354 103.323H756.592L748.609 153.22H717.451L739.018 17.4453H818.686C846.628 17.4453 862.041 29.0325 862.041 54.757C862.041 79.0955 848.458 96.1159 824.729 101.494ZM760.806 76.5453H807.154C821.735 76.5453 830.107 69.726 830.107 57.5845C830.107 48.3813 825.339 44.2232 812.144 44.2232H766.017L760.806 76.6007V76.5453Z" fill="#0A1A2F"/>
+<path d="M964.499 101.494L992.829 153.22H958.289L931.123 103.323H896.362L888.379 153.22H857.221L878.787 17.4453H958.456C986.398 17.4453 1001.81 29.0325 1001.81 54.757C1001.81 79.0955 988.227 96.1159 964.499 101.494ZM900.575 76.5453H946.924C961.505 76.5453 969.877 69.726 969.877 57.5845C969.877 48.3813 965.109 44.2232 951.914 44.2232H905.787L900.575 76.6007V76.5453Z" fill="#0A1A2F"/>
+<path d="M1018.61 17.4453H1049.77L1028.2 153.22H997.044L1018.61 17.4453Z" fill="#0A1A2F"/>
+<path d="M1090.69 44.1983L1086.31 71.5861H1164.98L1160.6 98.364H1082.09L1077.49 126.528H1169.13L1164.92 153.306H1042.12L1063.69 17.5312H1186.49L1182.11 44.3092H1090.63L1090.69 44.1983Z" fill="#0A1A2F"/>
+<path d="M1279.19 101.494L1307.52 153.22H1272.98L1245.81 103.323H1211.05L1203.06 153.22H1171.91L1193.47 17.4453H1273.14C1301.08 17.4453 1316.5 29.0325 1316.5 54.757C1316.5 79.0955 1302.91 96.1159 1279.19 101.494ZM1215.26 76.5453H1261.61C1276.19 76.5453 1284.56 69.726 1284.56 57.5845C1284.56 48.3813 1279.8 44.2232 1266.6 44.2232H1220.47L1215.26 76.6007V76.5453Z" fill="#0A1A2F"/>
+<path d="M445.302 276.589C445.302 229.631 480.839 196.699 532.178 196.699C551.97 196.699 567.327 201.689 580.688 211.058L568.325 235.397C556.128 227.413 544.984 224.198 532.178 224.198C499.412 224.198 477.291 245.376 477.291 273.707C477.291 297.491 492.648 309.632 518.816 309.632C533.785 309.632 547.368 305.64 561.561 297.657L568.547 323.603C553.744 332.973 534.617 337.186 514.825 337.186C470.694 337.186 445.357 316.008 445.357 276.479L445.302 276.589Z" fill="#0A1A2F"/>
+<path d="M572.312 275.98C572.312 230.851 608.238 196.699 657.192 196.699C697.553 196.699 723.112 219.874 723.112 258.017C723.112 303.146 687.186 337.297 638.232 337.297C597.871 337.297 572.312 314.123 572.312 275.98ZM691.344 259.791C691.344 237.836 677.151 224.253 654.587 224.253C625.203 224.253 604.08 247.206 604.08 274.15C604.08 296.105 618.273 309.688 640.837 309.688C670.221 309.688 691.344 286.735 691.344 259.791Z" fill="#0A1A2F"/>
+<path d="M886.613 334.865H855.455L871.256 235.847L812.766 334.865H791.199L764.033 235.847L748.233 334.865H718.461L740.027 199.09H781.774L807.554 292.729L862.884 199.09H908.235L886.668 334.865H886.613Z" fill="#0A1A2F"/>
+<path d="M1042.95 237.831C1042.95 268.988 1021.61 288.559 985.849 288.559H939.112L931.739 334.907H900.581L922.148 199.133H997.603C1026.93 199.133 1042.95 211.108 1042.95 237.886V237.831ZM1010.8 240.436C1010.8 230.457 1005.59 225.855 990.839 225.855H949.092L943.326 261.781H985.239C1002.2 261.781 1010.8 253.188 1010.8 240.436Z" fill="#0A1A2F"/>
+<path d="M1119 306.091H1057.52L1040.72 334.865H1006.96L1088.46 199.09H1120.39L1159.14 334.865H1126.38L1119 306.091ZM1072.71 280.144H1112.24L1100.27 230.802L1072.71 280.144Z" fill="#0A1A2F"/>
+<path d="M1315.33 199.09L1293.76 334.865H1266.43L1207.55 235.016L1191.75 334.865H1161.98L1183.55 199.09H1219.09L1271.59 288.35L1285.56 199.09H1315.33Z" fill="#0A1A2F"/>
+<path d="M1329.31 199.09H1360.46L1338.9 334.865H1307.74L1329.31 199.09Z" fill="#0A1A2F"/>
+<path d="M1355.64 275.98C1355.64 230.851 1391.57 196.699 1440.52 196.699C1480.89 196.699 1506.44 219.874 1506.44 258.017C1506.44 303.146 1470.52 337.297 1421.56 337.297C1381.2 337.297 1355.64 314.123 1355.64 275.98ZM1474.68 259.791C1474.68 237.836 1460.48 224.253 1437.92 224.253C1408.54 224.253 1387.41 247.206 1387.41 274.15C1387.41 296.105 1401.61 309.688 1424.17 309.688C1453.55 309.688 1474.68 286.735 1474.68 259.791Z" fill="#0A1A2F"/>
+<path d="M1655.19 199.09L1633.62 334.865H1606.29L1547.41 235.016L1531.61 334.865H1501.84L1523.4 199.09H1558.94L1611.44 288.35L1625.41 199.09H1655.19Z" fill="#0A1A2F"/>
+<path d="M330.317 297.551H133.335L63.258 176.191L133.335 54.7756H330.317L298.715 0H101.734L0 176.191L101.734 352.327H298.715L330.317 297.551Z" fill="#0A1A2F"/>
+<path d="M267.285 99.2852L222.933 176.182L267.285 253.023H356.046L400.454 176.182L356.046 99.2852H267.285Z" fill="#6ED6FF"/>
+<path d="M190.885 198.247H190.664L177.912 176.182L190.664 154.061H190.885L222.487 99.2852H159.062L114.654 176.182L159.062 253.023H222.487L190.885 198.247Z" fill="#0A1A2F"/>
+</svg><a class="btn" href="https://www.carriercompanion.com/demo">Request a demo <span aria-hidden="true">↗</span></a></header>
+<main><section class="hero"><div><p class="note" id="recipient">For your dispatch team</p><h1>Know before<br><em>it’s asked.</em></h1><p class="copy">The customer calls. You can see where the truck is and when it’s due, without putting them on hold.</p><p class="intro">Carrier Companion is a transportation management system (TMS) for fleets that run their own trucks.</p><button id="jump" hidden></button></div>
+<figure><video id="film" playsinline preload="none" poster="assets/img/film/tracking-route.jpg" controls aria-label="Carrier Companion TMS film" src="assets/video/hype-demo.mp4"></video><button hidden id="play"><b><svg width="21" height="21" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M5 2v16l13-8z"/></svg></b><span>Watch the film<small>1:34</small></span></button><p id="error" hidden>Film unavailable. <a href="https://www.carriercompanion.com/watch">Try the original player</a>.</p></figure></section>
+<div class="white"><section class="index"><div><h2>Inside the <em>TMS.</em></h2><p>Pick a chapter to jump ahead.</p></div><div class="list">
+<button data-time="0:12" data-t="12.07">Live truck tracking</button><button data-time="0:23" data-t="23.53">The dispatch board</button><button data-time="0:40" data-t="40.2">Quote to invoice</button><button data-time="0:57" data-t="57.63">Integrations</button><button data-time="1:10" data-t="70">Roles and permissions</button><button data-time="1:20" data-t="80.8">Pricing by the trip</button></div></section></div>
+<div class="story"><section class="split">
+<img id="screen" loading="lazy" src="assets/img/product-loads.jpg" alt="Carrier Companion loads screen with lanes and delivery windows">
+<div><h2 id="storyTitle">From a booked load <em>to a driver’s day.</em></h2><p id="storyCopy">Turn booked loads into trips and assign them to drivers. When the customer calls, open the map to see where the truck is.</p><a class="link" href="https://www.carriercompanion.com/product">See how it works</a></div></section></div>
+<div class="white"><section class="split move"><div><h2>What comes with you <em>when you switch?</em></h2><p>Start with the board you use today. Bring a spreadsheet or walk us through your current TMS. We’ll show you where your drivers, equipment and rates fit in Carrier Companion.</p><a class="link" href="https://www.carriercompanion.com/switch">Explore making the switch</a></div><img src="assets/img/switchback.jpg" loading="lazy" alt="Two trucks rounding a bend in the hills"></section>
+<section class="split proof"><h2>A new TMS. <em>Twenty years in freight.</em></h2><p>The team behind BrokerWare has spent twenty years building transportation software. Customers who also run trucks helped shape Carrier Companion for the fleet side of their business.</p></section></div>
+<section class="faq"><h2>Before you <em>switch.</em></h2><div>
+<details><summary>How does pricing work?</summary><p>You pay by the trip. Giving another dispatcher or office manager a login doesn’t add a seat charge.</p></details>
+<details><summary>Will it work with the tools we use?</summary><p>Carrier Companion connects with ELDs, telematics and mileage tools, and supports customer EDI. Bring the names of the systems you use so we can check each one with you.</p></details>
+<details><summary>What does implementation look like?</summary><p>On the first call, we look at what you run today and what needs to move. You’ll get a timeline before you commit. Your team can set up roles, integrations and document templates inside Carrier Companion.</p></details>
+<details><summary>Is it right for a fleet our size?</summary><p>Carrier Companion was designed for fleets running five to 500 trucks. In a demo, we can use one of your lanes to show how your team would plan a trip and assign a driver.</p></details>
+</div></section>
+<div class="dock" hidden id="dock"><a class="btn" href="https://www.carriercompanion.com/demo">Request a demo <span aria-hidden="true">↗</span></a></div>
+<div class="night"><section class="end"><div><h2><span id="name"></span>Want to see <em>your lanes?</em></h2><p>Bring a lane you run. We’ll walk through it together in a 30-minute demo.</p></div><a class="btn" href="https://www.carriercompanion.com/demo">Request a demo <span aria-hidden="true">↗</span></a></section></div></main><div class="night"><footer><img src="assets/logo-dark.svg" alt="Carrier Companion"><span>From the team behind BrokerWare</span><a href="https://www.carriercompanion.com/privacy">Privacy</a></footer></div>
+<script>
+const params=new URLSearchParams(location.search),get=id=>document.getElementById(id);
+const review=params.get('preview')==='true';
+if(review){
+ params.set('first','Dana');params.set('company','Blue Ridge Freight');
+ if(!params.has('role')) params.set('role','leadership');
+}
+function field(key,max,pattern){const raw=(params.get(key)||'').trim();return raw.length<=max && !/^(unknown|null|none|n\/a|undefined|test)$/i.test(raw) && pattern.test(raw)?raw:''}
+const co=field('company',65,/^[\p{L}\d][\p{L}\p{M}\d &’'.,()#+/®|*\-]*$/u),first=field('first',22,/^\p{L}[\p{L}\p{M}’' -]*$/u);
+if(co || first){
+ const line=document.createElement('span');
+ line.textContent=co?(first?`For ${first} and the team at `:'For the team at '):`For ${first}`;
+ if(co){const brand=document.createElement('strong');brand.textContent=co;line.append(brand)}
+ get('recipient').replaceChildren(line);
+}
+if(co){
+ const demo=document.querySelector('.end p');
+ demo.style.overflowWrap='anywhere';
+ demo.textContent=`Pick a lane you run at ${co.replace(/\.$/,'')}. We’ll walk through it together in a 30-minute demo.`;
+ const context=document.createElement('div');context.id='context';
+ context.style.cssText='font-size:16px;color:#0b658c;margin-bottom:14px;overflow-wrap:anywhere';
+ get('storyTitle').before(context);
+}
+if(first)get('name').nextSibling.textContent=first+', want to see ';
+for(const link of document.querySelectorAll('.btn,.link')){const url=new URL(link.href);for(const key of ['utm_source','utm_campaign','utm_medium','utm_content']){const val=field(key,90,/^[a-z0-9_.-]+$/i);if(val)url.searchParams.set(key,val)}link.href=url.href}
+const v=get('film'),play=get('play'),buttons=[...document.querySelectorAll('[data-t]')];v.controls=false;play.hidden=false;
+function start(time){play.hidden=true;v.controls=true;if(time!=null){v.currentTime=time;const box=v.getBoundingClientRect();if(box.top<0||box.bottom>innerHeight)v.scrollIntoView({block:'center'})}v.play().catch(()=>{if(v.error)get('error').hidden=false})}
+v.addEventListener('error',()=>get('error').hidden=false);play.onclick=()=>start();buttons.forEach(b=>b.onclick=()=>start(+b.dataset.t));v.ontimeupdate=()=>{const active=buttons.filter(b=>+b.dataset.t<=v.currentTime).pop();buttons.forEach(b=>{if(b===active)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')})};
+const messages={
+ leadership:['A seat','above the noise.', 'Your dispatcher takes a day off. The person covering can see what’s booked and who’s hauling it without a handoff call.',1,'See the dispatch board'],
+ ops:['Nothing','out of view.', 'A pickup moves to Friday. See who’s already booked and where the load fits on the same board.',1,'See how to assign a load'],
+ dispatch:['Know before','it’s asked.', '“How far out is my truck?” The customer’s still on the line when you give them an ETA. No call to the driver.',0,'See live truck tracking'],
+ office:['Nothing','out of view.', 'The customer asks for the signed POD again. It’s with the load, right where you’re working on the invoice.',2,'Follow a load to invoicing']
+};
+const headline=document.querySelector('h1'),copy=document.querySelector('.copy'),jump=get('jump');
+const generic=['Know before','it’s asked.',copy.textContent];
+const stories={
+ leadership:['Who’s covering','the morning board?', 'When someone steps in, they can see which loads are booked, check delivery windows and follow changes without piecing together yesterday’s texts.',"assets/img/product-loads.jpg",'Booked loads, pickup windows and delivery dates in Carrier Companion'],
+ ops:['A pickup moves.','What else changes?', 'Open the driver’s week and drag the trip to its new slot. If two loads need to share a trailer, Carrier Companion checks whether there’s room for both.',"assets/img/film/board-calendar.jpg",'A dispatch calendar with trips assigned across the week'],
+ dispatch:['Where’s the truck','right now?', 'Open the live map and select the truck. Check its latest position and ETA while you still have the customer on the phone.',"assets/img/film/asset-eta.jpg",'Truck location and estimated arrival in the product film'],
+ office:['One load.','One place to look.', 'The signed POD stays with the load. Create the invoice from that same record, with the delivery paperwork close at hand.',"assets/img/film/pod-invoice.jpg",'Proof of delivery and invoice for a delivered load']
+};
+const defaultStory=['From a booked load','to a driver’s day.',get('storyCopy').textContent,get('screen').getAttribute('src'),get('screen').alt];
+function showRole(role){
+ if(co){
+ const focus=new Map([['leadership','The morning handoff'],['ops','Trip planning'],['dispatch','Dispatch'],['office','Billing']]);
+ get('context').textContent=`${focus.get(role)||'Fleet operations'} at ${co}`;
+ }
+ const [title,detail,text,image,alt]=Object.hasOwn(stories,role)?stories[role]:defaultStory;
+ const italic=document.createElement('em');italic.textContent=detail;
+ get('storyTitle').replaceChildren(title+' ',italic);get('storyCopy').textContent=text;
+ get('screen').alt=alt;get('screen').src=image;
+ const [lead,accent,body,chapter,label]=Object.hasOwn(messages,role)?messages[role]:generic;
+ const emphasis=document.createElement('em');emphasis.textContent=accent;
+ headline.replaceChildren(lead,document.createElement('br'),emphasis);copy.textContent=body;
+ jump.hidden=chapter===undefined;
+ if(!jump.hidden){const target=buttons[chapter];jump.textContent=label+' · '+target.dataset.time;jump.onclick=()=>target.click()}
+}
+showRole(params.get('role'));
+if(review){
+ const bar=document.createElement('aside'),label=document.createElement('label'),picker=document.createElement('select');
+ bar.style.cssText='background:#dff3ff;padding:9px 5.5%;font-size:14px';
+ label.textContent='Preview only · ';picker.id='picker';picker.style.cssText='font:inherit;font-size:16px;padding:8px;color:inherit;max-width:100%;border:1px solid #adc7d6;background:white;border-radius:6px';
+ for(const [key,title] of Object.entries({leadership:'Owners & leadership',ops:'Operations & fleet',dispatch:'Dispatch',office:'Office & billing',general:'General'}))picker.add(new Option(title,key));
+ picker.value=Object.hasOwn(messages,params.get('role'))?params.get('role'):'general';
+ picker.onchange=()=>{v.pause();v.controls=false;play.hidden=false;get('error').hidden=true;v.load();showRole(picker.value)};
+ label.append(picker);bar.append(label);document.body.prepend(bar);
+}
+const dock=get('dock'),end=document.querySelector('.end');
+function refreshDock(){dock.hidden=innerWidth>800||v.getBoundingClientRect().bottom>0||end.getBoundingClientRect().top<=innerHeight}
+window.addEventListener('scroll',refreshDock,{passive:true});window.addEventListener('resize',refreshDock);
+new ResizeObserver(refreshDock).observe(document.body);refreshDock();
+</script></body></html>
