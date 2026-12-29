@@ -39,8 +39,8 @@ figure:has(#play:not([hidden])) video{object-fit:cover;object-position:50% 27%}.
 <path d="M267.285 99.2852L222.933 176.182L267.285 253.023H356.046L400.454 176.182L356.046 99.2852H267.285Z" fill="#6ED6FF"/>
 <path d="M190.885 198.247H190.664L177.912 176.182L190.664 154.061H190.885L222.487 99.2852H159.062L114.654 176.182L159.062 253.023H222.487L190.885 198.247Z" fill="#0A1A2F"/>
 </svg><a class="btn" href="#demo">Request a demo <span aria-hidden="true">↗</span></a></header>
-<main><section class="hero"><div><p class="note" id="recipient">For your dispatch team</p><h1>Know before<br><em>it’s asked.</em></h1><p class="copy">The customer calls. You can see where the truck is and when it’s due, without putting them on hold.</p><p class="intro">Carrier Companion is a transportation management system (TMS) for fleets that run their own trucks.</p><button id="jump" hidden></button></div>
-<figure><video id="film" playsinline preload="none" poster="assets/img/film/tracking-route.jpg" controls aria-label="Carrier Companion TMS film" src="assets/video/hype-demo.mp4"></video><button hidden id="play"><b><svg width="21" height="21" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M5 2v16l13-8z"/></svg></b><span>Watch the film<small>1:34</small></span></button><p id="error" hidden>Film unavailable. <a href="https://www.carriercompanion.com/watch">Try the original player</a>.</p></figure></section>
+<main><section class="hero"><div><h1>A seat above<br><em>the noise.</em></h1><p class="copy">Every truck on one map. Every load on one board. Carrier Companion is the view from above the dispatch floor, where you can see the whole day before it comes to you.</p><p class="intro">Carrier Companion is a transportation management system (TMS) for fleets that run their own trucks.</p></div>
+<figure><video id="film" playsinline preload="none" poster="assets/img/film/map-blue-dots.jpg" controls aria-label="Carrier Companion Product Overview" src="assets/video/hype-demo.mp4"></video><button hidden id="play"><b><svg width="21" height="21" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M5 2v16l13-8z"/></svg></b><span>Product Overview<small>1:34</small></span></button><p id="error" hidden>Film unavailable. <a href="https://www.carriercompanion.com/watch">Try the original player</a>.</p></figure></section>
 <div class="white"><section class="index"><div><h2>Inside the <em>TMS.</em></h2><p>Pick a chapter to jump ahead.</p></div><div class="list">
 <button data-time="0:12" data-t="12.07">Live truck tracking</button><button data-time="0:23" data-t="23.53">The dispatch board</button><button data-time="0:40" data-t="40.2">Quote to invoice</button><button data-time="0:57" data-t="57.63">Integrations</button><button data-time="1:10" data-t="70">Roles and permissions</button><button data-time="1:20" data-t="80.8">Pricing by the trip</button></div></section></div>
 <div class="story"><section class="split">
@@ -77,22 +77,20 @@ const params=new URLSearchParams(location.search),get=id=>document.getElementByI
 const review=params.get('preview')==='true';
 if(review){
  params.set('first','Dana');params.set('company','Blue Ridge Freight');
- if(!params.has('role')) params.set('role','leadership');
 }
 function field(key,max,pattern){const raw=(params.get(key)||'').trim();return raw.length<=max && !/^(unknown|null|none|n\/a|undefined|test)$/i.test(raw) && pattern.test(raw)?raw:''}
 const co=field('company',65,/^[\p{L}\d][\p{L}\p{M}\d &’'.,()#+/®|*\-]*$/u),first=field('first',22,/^\p{L}[\p{L}\p{M}’' -]*$/u);
-if(co || first){
- const line=document.createElement('span');
- line.textContent=co?(first?`For ${first} and the team at `:'For the team at '):`For ${first}`;
- if(co){const brand=document.createElement('strong');brand.textContent=co;line.append(brand)}
- get('recipient').replaceChildren(line);
-}
 if(co){
+ const headline=document.querySelector('h1');
+ const emphasis=document.createElement('em');
+ emphasis.textContent=`for ${co.replace(/\.$/,'')}.`;
+ headline.replaceChildren('A seat above the noise',document.createElement('br'),emphasis);
  const demo=document.querySelector('.end p');
  demo.style.overflowWrap='anywhere';
  demo.textContent=`Pick a lane you run at ${co.replace(/\.$/,'')}. We’ll walk through it together in a 30-minute demo.`;
  const context=document.createElement('div');context.id='context';
  context.style.cssText='font-size:16px;color:#0b658c;margin-bottom:14px;overflow-wrap:anywhere';
+ context.textContent=`Fleet operations at ${co}`;
  get('storyTitle').before(context);
 }
 if(first)get('name').nextSibling.textContent=first+', want to see ';
@@ -100,46 +98,6 @@ for(const link of document.querySelectorAll('.link')){const url=new URL(link.hre
 const v=get('film'),play=get('play'),buttons=[...document.querySelectorAll('[data-t]')];v.controls=false;play.hidden=false;
 function start(time){play.hidden=true;v.controls=true;if(time!=null){v.currentTime=time;const box=v.getBoundingClientRect();if(box.top<0||box.bottom>innerHeight)v.scrollIntoView({block:'center'})}v.play().catch(()=>{if(v.error)get('error').hidden=false})}
 v.addEventListener('error',()=>get('error').hidden=false);play.onclick=()=>start();buttons.forEach(b=>b.onclick=()=>start(+b.dataset.t));v.ontimeupdate=()=>{const active=buttons.filter(b=>+b.dataset.t<=v.currentTime).pop();buttons.forEach(b=>{if(b===active)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')})};
-const messages={
- leadership:['A seat','above the noise.', 'Your dispatcher takes a day off. The person covering can see what’s booked and who’s hauling it without a handoff call.',1,'See the dispatch board'],
- ops:['Nothing','out of view.', 'A pickup moves to Friday. See who’s already booked and where the load fits on the same board.',1,'See how to assign a load'],
- dispatch:['Know before','it’s asked.', '“How far out is my truck?” The customer’s still on the line when you give them an ETA. No call to the driver.',0,'See live truck tracking'],
- office:['Nothing','out of view.', 'The customer asks for the signed POD again. It’s with the load, right where you’re working on the invoice.',2,'Follow a load to invoicing']
-};
-const headline=document.querySelector('h1'),copy=document.querySelector('.copy'),jump=get('jump');
-const generic=['Know before','it’s asked.',copy.textContent];
-const stories={
- leadership:['Who’s covering','the morning board?', 'When someone steps in, they can see which loads are booked, check delivery windows and follow changes without piecing together yesterday’s texts.',"assets/img/product-loads.jpg",'Booked loads, pickup windows and delivery dates in Carrier Companion'],
- ops:['A pickup moves.','What else changes?', 'Open the driver’s week and drag the trip to its new slot. If two loads need to share a trailer, Carrier Companion checks whether there’s room for both.',"assets/img/film/board-calendar.jpg",'A dispatch calendar with trips assigned across the week'],
- dispatch:['Where’s the truck','right now?', 'Open the live map and select the truck. Check its latest position and ETA while you still have the customer on the phone.',"assets/img/film/asset-eta.jpg",'Truck location and estimated arrival in the product film'],
- office:['One load.','One place to look.', 'The signed POD stays with the load. Create the invoice from that same record, with the delivery paperwork close at hand.',"assets/img/film/pod-invoice.jpg",'Proof of delivery and invoice for a delivered load']
-};
-const defaultStory=['From a booked load','to a driver’s day.',get('storyCopy').textContent,get('screen').getAttribute('src'),get('screen').alt];
-function showRole(role){
- if(co){
- const focus=new Map([['leadership','The morning handoff'],['ops','Trip planning'],['dispatch','Dispatch'],['office','Billing']]);
- get('context').textContent=`${focus.get(role)||'Fleet operations'} at ${co}`;
- }
- const [title,detail,text,image,alt]=Object.hasOwn(stories,role)?stories[role]:defaultStory;
- const italic=document.createElement('em');italic.textContent=detail;
- get('storyTitle').replaceChildren(title+' ',italic);get('storyCopy').textContent=text;
- get('screen').alt=alt;get('screen').src=image;
- const [lead,accent,body,chapter,label]=Object.hasOwn(messages,role)?messages[role]:generic;
- const emphasis=document.createElement('em');emphasis.textContent=accent;
- headline.replaceChildren(lead,document.createElement('br'),emphasis);copy.textContent=body;
- jump.hidden=chapter===undefined;
- if(!jump.hidden){const target=buttons[chapter];jump.textContent=label+' · '+target.dataset.time;jump.onclick=()=>target.click()}
-}
-showRole(params.get('role'));
-if(review){
- const bar=document.createElement('aside'),label=document.createElement('label'),picker=document.createElement('select');
- bar.style.cssText='background:#dff3ff;padding:9px 5.5%;font-size:14px';
- label.textContent='Preview only · ';picker.id='picker';picker.style.cssText='font:inherit;font-size:16px;padding:8px;color:inherit;max-width:100%;border:1px solid #adc7d6;background:white;border-radius:6px';
- for(const [key,title] of Object.entries({leadership:'Owners & leadership',ops:'Operations & fleet',dispatch:'Dispatch',office:'Office & billing',general:'General'}))picker.add(new Option(title,key));
- picker.value=Object.hasOwn(messages,params.get('role'))?params.get('role'):'general';
- picker.onchange=()=>{v.pause();v.controls=false;play.hidden=false;get('error').hidden=true;v.load();showRole(picker.value)};
- label.append(picker);bar.append(label);document.body.prepend(bar);
-}
 const dock=get('dock'),end=document.querySelector('.end');
 function refreshDock(){dock.hidden=innerWidth>800||v.getBoundingClientRect().bottom>0||end.getBoundingClientRect().top<=innerHeight}
 window.addEventListener('scroll',refreshDock,{passive:true});window.addEventListener('resize',refreshDock);
