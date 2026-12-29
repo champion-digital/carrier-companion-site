@@ -14,6 +14,9 @@ figure:has(#play:not([hidden])) video{object-fit:cover;object-position:50% 27%}.
 .intro{margin-top:16px;color:#435267;font-size:16px;max-width:42ch}.hero{padding-block:clamp(36px,4.4vw,72px)}.index{padding-block:42px 52px}
 .split{display:grid;grid-template-columns:54% 39%;justify-content:space-between;align-items:center;padding-block:clamp(56px,6.4vw,102px)}.split img{width:100%;border-radius:16px}.split p,.faq p{color:#40546a;margin-top:18px;max-width:53ch;line-height:1.55}.split h2,.faq h2{text-wrap:balance}.split h2 em{display:block}.link{color:#0b658c;text-decoration:none;display:inline-flex;gap:12px;align-items:center;min-height:46px;margin-top:13px;font-weight:600}.link:hover{text-decoration:underline}.link:after{content:'→';font-size:22px}.story{background:#eaf3f9}.story img{box-shadow:0 12px 32px #0a1a2f12}.move{grid-template-columns:40% 53%}.move img{aspect-ratio:1.85;object-fit:cover}.proof{padding:48px 0;border-top:1px solid #ccd9e2;grid-template-columns:40% 53%}.proof p{margin:0}.proof h2{font-size:clamp(29px,2.65vw,42px)}.proof h2 em{color:#0b658c}.faq{display:grid;grid-template-columns:35% 60%;justify-content:space-between;padding-block:clamp(45px,6vw,90px)}details{border-bottom:1px solid #ccd9e2}summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:15px;font-size:clamp(18px,1.55vw,23px);letter-spacing:-.025em;line-height:1.25;min-height:66px;padding-block:15px}summary::-webkit-details-marker{display:none}summary:after{content:'+';color:#0b658c;font-size:25px}details[open] summary:after{content:'−'}.faq p{margin:0 0 24px}summary:focus-visible{outline:2px solid #0e79b2}.dock{display:none}
 @media(max-width:800px){.split,.faq{display:flex;align-items:stretch;flex-direction:column;gap:20px;padding-block:42px}.story .split img{order:2}.split h2,.faq h2{text-wrap:pretty}.split p{margin-top:13px}.proof p{margin:0}.proof{gap:12px}.hero{padding-block:29px}.intro{margin-top:11px;font-size:15px}.index{padding-block:30px}.dock:not([hidden]){display:flex;position:fixed;bottom:0;left:0;right:0;z-index:3;padding:10px 5.5% calc(10px + env(safe-area-inset-bottom));background:white;border-top:1px solid #ccd9e2}.dock a{width:100%}html{scroll-padding-bottom:88px}.end{padding-bottom:58px}}
+
+#demo{display:grid;grid-template-columns:36% 58%;align-items:start;scroll-margin-top:8px}#demo>div{min-width:0}#demo h2{overflow-wrap:anywhere}#demo .sheet{background:white;border-radius:18px;padding:clamp(20px,3vw,42px);color:#0a1a2f}#demo h3{margin:0;font-size:28px;line-height:1.1;letter-spacing:-.04em;font-weight:400}#demo .sheet p{color:#435267;font-size:15px;margin:8px 0 0}#demo form{display:grid;gap:16px;margin-top:22px}#demo form[hidden],#demo [hidden]{display:none}#demo .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}#demo label{font-size:15px;display:block;min-width:0}#demo small,#demo .muted{display:inline;font-size:14px;color:#526478}#demo :is(input,select,textarea){display:block;width:100%;min-width:0;font:16px/1.3 Archivo,Arial,sans-serif;padding:12px;margin-top:6px;background:#f6f8fa;color:#0a1a2f;border:1px solid #a7b7c6;border-radius:7px;min-height:48px}#demo textarea{resize:vertical}#demo :is(input,select,textarea,button):focus-visible{outline:3px solid #0e79b2;outline-offset:2px}#demo .btn{background:#6ed6ff;color:#0a1a2f;font-size:17px;min-height:50px}#demo .btn:hover{background:#b5eaff}#demo .btn:disabled{opacity:.6}#demo #note{color:#942d20}#demo #note:empty{display:none}#demo #sample{color:#095e87}#demo .sheet:focus{outline:none}
+@media(max-width:900px){#demo{grid-template-columns:1fr;gap:26px}#demo .sheet{width:100%}}@media(max-width:580px){#demo .row{grid-template-columns:1fr}#demo{padding-top:34px}#demo form{gap:14px}#demo .sheet{padding:19px}}
 </style></head><body>
 <header><svg class="wordmark" shape-rendering="geometricPrecision" viewBox="0 0 1656 353" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Carrier Companion">
 <path d="M445.302 94.9059C445.302 47.9475 480.839 15.0156 532.178 15.0156C551.97 15.0156 567.327 20.0053 580.688 29.3748L568.325 53.7133C556.128 45.7299 544.984 42.5143 532.178 42.5143C499.412 42.5143 477.291 63.6927 477.291 92.023C477.291 115.807 492.648 127.949 518.816 127.949C533.785 127.949 547.368 123.957 561.561 115.973L568.547 141.92C553.744 151.289 534.617 155.503 514.825 155.503C470.694 155.503 445.357 134.324 445.357 94.795L445.302 94.9059Z" fill="#0A1A2F"/>
@@ -35,7 +38,7 @@ figure:has(#play:not([hidden])) video{object-fit:cover;object-position:50% 27%}.
 <path d="M330.317 297.551H133.335L63.258 176.191L133.335 54.7756H330.317L298.715 0H101.734L0 176.191L101.734 352.327H298.715L330.317 297.551Z" fill="#0A1A2F"/>
 <path d="M267.285 99.2852L222.933 176.182L267.285 253.023H356.046L400.454 176.182L356.046 99.2852H267.285Z" fill="#6ED6FF"/>
 <path d="M190.885 198.247H190.664L177.912 176.182L190.664 154.061H190.885L222.487 99.2852H159.062L114.654 176.182L159.062 253.023H222.487L190.885 198.247Z" fill="#0A1A2F"/>
-</svg><a class="btn" href="https://www.carriercompanion.com/demo">Request a demo <span aria-hidden="true">↗</span></a></header>
+</svg><a class="btn" href="#demo">Request a demo <span aria-hidden="true">↗</span></a></header>
 <main><section class="hero"><div><p class="note" id="recipient">For your dispatch team</p><h1>Know before<br><em>it’s asked.</em></h1><p class="copy">The customer calls. You can see where the truck is and when it’s due, without putting them on hold.</p><p class="intro">Carrier Companion is a transportation management system (TMS) for fleets that run their own trucks.</p><button id="jump" hidden></button></div>
 <figure><video id="film" playsinline preload="none" poster="assets/img/film/tracking-route.jpg" controls aria-label="Carrier Companion TMS film" src="assets/video/hype-demo.mp4"></video><button hidden id="play"><b><svg width="21" height="21" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M5 2v16l13-8z"/></svg></b><span>Watch the film<small>1:34</small></span></button><p id="error" hidden>Film unavailable. <a href="https://www.carriercompanion.com/watch">Try the original player</a>.</p></figure></section>
 <div class="white"><section class="index"><div><h2>Inside the <em>TMS.</em></h2><p>Pick a chapter to jump ahead.</p></div><div class="list">
@@ -51,8 +54,24 @@ figure:has(#play:not([hidden])) video{object-fit:cover;object-position:50% 27%}.
 <details><summary>What does implementation look like?</summary><p>On the first call, we look at what you run today and what needs to move. You’ll get a timeline before you commit. Your team can set up roles, integrations and document templates inside Carrier Companion.</p></details>
 <details><summary>Is it right for a fleet our size?</summary><p>Carrier Companion was designed for fleets running five to 500 trucks. In a demo, we can use one of your lanes to show how your team would plan a trip and assign a driver.</p></details>
 </div></section>
-<div class="dock" hidden id="dock"><a class="btn" href="https://www.carriercompanion.com/demo">Request a demo <span aria-hidden="true">↗</span></a></div>
-<div class="night"><section class="end"><div><h2><span id="name"></span>Want to see <em>your lanes?</em></h2><p>Bring a lane you run. We’ll walk through it together in a 30-minute demo.</p></div><a class="btn" href="https://www.carriercompanion.com/demo">Request a demo <span aria-hidden="true">↗</span></a></section></div></main><div class="night"><footer><img src="assets/logo-dark.svg" alt="Carrier Companion"><span>From the team behind BrokerWare</span><a href="https://www.carriercompanion.com/privacy">Privacy</a></footer></div>
+<div class="dock" hidden id="dock"><a class="btn" href="#demo">Request a demo <span aria-hidden="true">↗</span></a></div>
+<div class="night"><section class="end" id="demo"><div><h2><span id="name"></span>Want to see <em>your lanes?</em></h2><p>Bring a lane you run. We’ll walk through it together in a 30-minute demo.</p></div><div class="sheet" tabindex="-1" id="request">
+<h3>Request a <em>demo.</em></h3>
+<p id="sample" hidden>Preview only. Nothing will be sent.</p>
+<form id="demo-form" method="post" action="https://www.carriercompanion.com/demo">
+    <div class="row"><label>Name<input type="text" name="name" required autocomplete="name"></label><label>Company<input type="text" name="company" required autocomplete="organization"></label></div>
+    <div class="row"><label>Work email<input type="email" name="email" required autocomplete="email"></label><label>Phone <small>(optional)</small><input type="tel" name="phone" autocomplete="tel"></label></div>
+    <label>How many trucks?<select name="trucks" required><option value="">Select</option><option>5–10</option><option>11–25</option><option>26–50</option><option>51–100</option><option>More than 100</option></select></label>
+    <label>What do you run the fleet on today?<select name="today" required><option value="">Select</option><option>Whiteboard and spreadsheets</option><option>Another TMS</option><option>A brokerage TMS with a trucking module</option><option>Something else</option></select></label>
+    <label>Anything you want to look at first? <span class="muted">(optional)</span><textarea name="notes" rows="2"></textarea></label>
+    <input type="hidden" name="source" value="Direct mail - postcard">
+    <input hidden name="website" tabindex="-1" autocomplete="off">
+    <button type="submit" class="btn" disabled>Request a demo →</button>
+    <p role="alert" id="note"></p>
+</form>
+<p id="done" role="status" tabindex="-1" hidden></p>
+<noscript><a href="https://www.carriercompanion.com/demo">Open the demo page</a></noscript>
+</div></section></div></main><div class="night"><footer><img src="assets/logo-dark.svg" alt="Carrier Companion"><span>From the team behind BrokerWare</span><a href="https://www.carriercompanion.com/privacy">Privacy</a></footer></div>
 <script>
 const params=new URLSearchParams(location.search),get=id=>document.getElementById(id);
 const review=params.get('preview')==='true';
@@ -77,7 +96,7 @@ if(co){
  get('storyTitle').before(context);
 }
 if(first)get('name').nextSibling.textContent=first+', want to see ';
-for(const link of document.querySelectorAll('.btn,.link')){const url=new URL(link.href);for(const key of ['utm_source','utm_campaign','utm_medium','utm_content']){const val=field(key,90,/^[a-z0-9_.-]+$/i);if(val)url.searchParams.set(key,val)}link.href=url.href}
+for(const link of document.querySelectorAll('.link')){const url=new URL(link.href);for(const key of ['utm_source','utm_campaign','utm_medium','utm_content']){const val=field(key,90,/^[a-z0-9_.-]+$/i);if(val)url.searchParams.set(key,val)}link.href=url.href}
 const v=get('film'),play=get('play'),buttons=[...document.querySelectorAll('[data-t]')];v.controls=false;play.hidden=false;
 function start(time){play.hidden=true;v.controls=true;if(time!=null){v.currentTime=time;const box=v.getBoundingClientRect();if(box.top<0||box.bottom>innerHeight)v.scrollIntoView({block:'center'})}v.play().catch(()=>{if(v.error)get('error').hidden=false})}
 v.addEventListener('error',()=>get('error').hidden=false);play.onclick=()=>start();buttons.forEach(b=>b.onclick=()=>start(+b.dataset.t));v.ontimeupdate=()=>{const active=buttons.filter(b=>+b.dataset.t<=v.currentTime).pop();buttons.forEach(b=>{if(b===active)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')})};
@@ -125,4 +144,27 @@ const dock=get('dock'),end=document.querySelector('.end');
 function refreshDock(){dock.hidden=innerWidth>800||v.getBoundingClientRect().bottom>0||end.getBoundingClientRect().top<=innerHeight}
 window.addEventListener('scroll',refreshDock,{passive:true});window.addEventListener('resize',refreshDock);
 new ResizeObserver(refreshDock).observe(document.body);refreshDock();
+const DEMO_ENDPOINT='https://script.google.com/macros/s/AKfycbznA8wKOBDLbvBivKrHePs2FZXgk_Td4IWDMkSDfTb3cETZ-nmgoMwTafND3hq3ihMg_Q/exec';
+const form=get('demo-form'),submit=form.querySelector('button'),sandbox=review||location.protocol==='file:';
+form.elements.namedItem('name').value=first;
+form.elements.namedItem('company').value=co;
+if(sandbox){get('sample').hidden=false;submit.textContent='Preview demo request →'}
+for(const link of document.querySelectorAll('a[href="#demo"]'))link.addEventListener('click',()=>{v.pause();get('request').focus({preventScroll:true})});
+form.addEventListener('submit',async event=>{
+ event.preventDefault();if(submit.disabled)return;
+ const note=get('note');note.textContent='';
+ for(const key of ['name','company']){const field=form.elements.namedItem(key);if(!field.value.trim()){field.value='';field.reportValidity();return}}
+ if(sandbox){get('sample').textContent='Preview complete. No request was sent.';get('sample').scrollIntoView({block:'center'});return}
+ const data=new URLSearchParams(new FormData(form));
+ const page=new URL(location.pathname,location.origin);
+ for(const [key,val] of new URL(document.querySelector('.link').href).searchParams)page.searchParams.set(key,val);
+ data.set('page_url',page.href);
+ submit.disabled=true;submit.textContent='Sending…';
+ try{
+  const response=await fetch(DEMO_ENDPOINT,{method:'POST',mode:'no-cors',body:data,referrerPolicy:'no-referrer',signal:AbortSignal.timeout(20000)});
+  if(response.type!=='opaque'&&(!response.ok||!(await response.json()).ok))throw Error();
+  form.hidden=true;const done=get('done');done.hidden=false;done.textContent='Request sent. Someone from the team will reach out within one business day.';done.focus();
+ }catch{note.textContent='We couldn’t confirm your request. Please try again or call (888) 232-0075.';submit.textContent='Request a demo →';submit.disabled=false}
+});
+submit.disabled=false;
 </script></body></html>
